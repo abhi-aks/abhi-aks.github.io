@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek Kumar Singh | Data Engineer</title>
+<meta name="description" content="Abhishek Kumar Singh, Data Engineer based in Mainz, Germany. ETL/ELT pipelines with Python, PySpark, Airflow and Databricks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f5f0; --panel:#fffdf9; --ink:#1c1b18; --soft:#6b675f;
+    --line:#e0ddd3; --accent:#0f6e63; --accent-ink:#0c574e; --max:920px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);
+    line-height:1.65;-webkit-font-smoothing:antialiased;font-size:16px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .serif{font-family:'Fraunces',Georgia,serif}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .label{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent-ink)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.88);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:500;letter-spacing:.02em}
+  .brand b{color:var(--accent-ink)}
+  .navlinks{display:flex;gap:30px;font-size:.82rem}
+  .navlinks a{font-family:'JetBrains Mono',monospace;color:var(--soft);transition:.15s}
+  .navlinks a:hover{color:var(--accent-ink)}
+  .navlinks .n{color:var(--accent);margin-right:4px}
+  @media(max-width:620px){.navlinks{display:none}}
+
+  /* hero */
+  header{padding:84px 0 60px}
+  .avail{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;
+    font-size:.76rem;color:var(--soft);margin-bottom:30px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 0 rgba(15,110,99,.45);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,110,99,.4)}70%{box-shadow:0 0 0 9px rgba(15,110,99,0)}100%{box-shadow:0 0 0 0 rgba(15,110,99,0)}}
+  h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(2.5rem,6vw,4.1rem);
+    line-height:1.05;letter-spacing:-.015em;max-width:14ch}
+  h1 em{font-style:italic;color:var(--accent-ink)}
+  .lead{font-size:1.12rem;color:var(--soft);max-width:56ch;margin:26px 0 0}
+  .lead b{color:var(--ink);font-weight:500}
+  .facts{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 30px;
+    font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--soft)}
+  .facts span b{color:var(--ink);font-weight:500}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;
+    font-size:.82rem;padding:12px 20px;border:1px solid var(--ink);transition:.15s}
+  .btn-fill{background:var(--ink);color:var(--paper)}
+  .btn-fill:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+  .btn-line:hover{background:var(--ink);color:var(--paper)}
+
+  /* sections */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .head{display:flex;align-items:baseline;gap:16px;margin-bottom:38px}
+  .head .num{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent)}
+  h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3.4vw,2.3rem);
+    letter-spacing:-.01em}
+
+  .prose{font-size:1.06rem;color:#3a3833;max-width:62ch}
+  .prose p+p{margin-top:16px}
+  .prose b{font-weight:600;color:var(--ink)}
+
+  /* work list */
+  .work a.row{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:baseline;
+    padding:24px 6px;border-top:1px solid var(--line);transition:.18s}
+  .work a.row:last-child{border-bottom:1px solid var(--line)}
+  .work a.row:hover{background:var(--panel);padding-left:16px;padding-right:16px}
+  .work .idx{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent)}
+  .work .mid h3{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.3rem;
+    display:inline-flex;align-items:center;gap:9px}
+  .work .arrow{opacity:0;transition:.18s;color:var(--accent)}
+  .work a.row:hover .arrow{opacity:1;transform:translateX(3px)}
+  .work .mid p{color:var(--soft);font-size:.97rem;margin-top:6px;max-width:64ch}
+  .work .stack{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--soft);
+    margin-top:10px;letter-spacing:.01em}
+  .work .when{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--soft);white-space:nowrap}
+  @media(max-width:620px){.work a.row{grid-template-columns:auto 1fr}.work .when{display:none}}
+
+  /* stack */
+  .stackgrid{display:grid;grid-template-columns:1fr;gap:0}
+  .stackrow{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:18px 0;
+    border-top:1px solid var(--line)}
+  .stackrow:last-child{border-bottom:1px solid var(--line)}
+  .stackrow h4{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.04em;
+    color:var(--accent-ink);font-weight:500;padding-top:2px}
+  .stackrow .items{color:#3a3833;font-size:1rem}
+  @media(max-width:620px){.stackrow{grid-template-columns:1fr;gap:6px}}
+
+  /* phone refinements */
+  @media(max-width:620px){
+    .wrap{padding:0 20px}
+    header{padding:56px 0 48px}
+    section{padding:48px 0}
+    .head{margin-bottom:28px}
+    .cta,.contact-grid{gap:10px}
+    .btn{padding:11px 16px;font-size:.78rem}
+    .contact-grid .btn-fill{width:100%;justify-content:center;word-break:break-all}
+    .facts{gap:8px 20px}
+  }
+
+  /* contact */
+  .contact-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+  .footer{padding:40px 0 60px;border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--soft);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  svg{width:15px;height:15px;vertical-align:-2px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#" class="brand">abhishek<b>.</b>singh</a>
+  <div class="navlinks">
+    <a href="#about"><span class="n">01</span>about</a>
+    <a href="#work"><span class="n">02</span>work</a>
+    <a href="#stack"><span class="n">03</span>stack</a>
+    <a href="#contact"><span class="n">04</span>contact</a>
+  </div>
+</div></nav>
+
+<header><div class="wrap">
+  <span class="avail"><span class="dot"></span>Open to data engineering roles · Mainz, Germany</span>
+  <h1 class="serif">Data engineer who turns <em>messy data</em> into clean answers.</h1>
+  <p class="lead">I'm Abhishek. I build <b>ETL/ELT pipelines</b> with Python, PySpark, Airflow and Databricks, taking inconsistent multi-source data and shaping it into structured, queryable datasets. Right now I'm a CS master's student, sharpening my data engineering and cloud skills one project at a time.</p>
+  <div class="facts">
+    <span><b>M.Sc.</b> Computer Science, TH Bingen</span>
+    <span><b>German</b> conversational · B1 next month</span>
+    <span><b>ex-</b>Cognizant</span>
+  </div>
+  <div class="cta">
+    <a class="btn btn-fill" href="#work">See the work</a>
+    <a class="btn btn-line" href="Abhishek_Singh_Resume.pdf" download>Résumé (PDF)
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg></a>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <div class="head"><span class="num">01</span><h2 class="serif">About</h2></div>
+  <div class="prose">
+    <p>My data work started at <b>Cognizant</b>, where I built and maintained ETL/ELT pipelines that pulled together multiple sources, automated recurring reporting in Python, and added data-quality checks so the numbers downstream could be trusted. A lot of it lived in Linux and Git, in close collaboration with the rest of the team.</p>
+    <p>Since moving to Germany for my master's, I've gone deeper into the modern data stack through projects I actually shipped: medallion-architecture pipelines on Databricks and Delta Lake, an Airflow-orchestrated pipeline running in Docker, and a retrieval-augmented generation system built on a custom dataset. I'm steadily picking up more cloud and DevOps along the way.</p>
+    <p>I live in Mainz and can hold everyday conversations in German. I'm sitting <b>B1 next month</b> and aiming for <b>B2 by the end of this year</b>.</p>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head"><span class="num">02</span><h2 class="serif">Selected work</h2></div>
+  <div class="work">
+
+    <a class="row" href="https://github.com/abhi-aks" target="_blank" rel="noopener">
+      <span class="idx">01</span>
+      <div class="mid">
+        <h3>Medallion ETL Pipeline <span class="arrow">→</span></h3>
+        <p>End-to-end ETL using a bronze/silver/gold medallion architecture to ingest and standardize inconsistent multi-source data for OLAP analytics, with deduplication, schema validation and quality checks.</p>
+        <div class="stack">Databricks · PySpark · Delta Lake · AWS S3</div>
+      </div>
+      <span class="when">Mar 2026</span>
+    </a>
+
+    <a class="row" href="https://github.com/abhi-aks/ETL-Crypto" target="_blank" rel="noopener">
+      <span class="idx">02</span>
+      <div class="mid">
+        <h3>ETL Crypto Pipeline <span class="arrow">→</span></h3>
+        <p>Pulls crypto prices from two REST APIs, merges them on a primary key and loads into a Dockerized PostgreSQL database via Airflow, with monitoring and error handling built in.</p>
+        <div class="stack">Airflow · PostgreSQL · Docker · Python</div>
+      </div>
+      <span class="when">Nov 2025</span>
+    </a>
+
+    <a class="row" href="https://github.com/abhi-aks/studybridge" target="_blank" rel="noopener">
+      <span class="idx">03</span>
+      <div class="mid">
+        <h3>StudyBridge — RAG system <span class="arrow">→</span></h3>
+        <p>A retrieval-augmented chatbot over a custom university dataset, giving context-aware, up-to-date answers on top of an LLM using LangChain and a vector store.</p>
+        <div class="stack">LangChain · ChromaDB · Mistral · Python</div>
+      </div>
+      <span class="when">Feb 2025</span>
+    </a>
+
+    <a class="row" href="https://github.com/abhi-aks/ETL-Pipeline" target="_blank" rel="noopener">
+      <span class="idx">04</span>
+      <div class="mid">
+        <h3>Autonomous Weather ETL <span class="arrow">→</span></h3>
+        <p>A self-running ETL pipeline for weather data: scheduled ingestion, transformation and loading, built to be repeatable in pure Python.</p>
+        <div class="stack">Python · ETL · Automation</div>
+      </div>
+      <span class="when">GitHub</span>
+    </a>
+
+    <a class="row" href="https://github.com/abhi-aks/Job-Insights" target="_blank" rel="noopener">
+      <span class="idx">05</span>
+      <div class="mid">
+        <h3>Job Insights Dashboard <span class="arrow">→</span></h3>
+        <p>A Power BI dashboard on roles across the data field: trends, skill demand and comparisons in one interactive report.</p>
+        <div class="stack">Power BI · Data Viz · Analytics</div>
+      </div>
+      <span class="when">GitHub</span>
+    </a>
+
+    <a class="row" href="https://github.com/abhi-aks/BankDataAnalysis" target="_blank" rel="noopener">
+      <span class="idx">06</span>
+      <div class="mid">
+        <h3>Bank Loan Data Analysis <span class="arrow">→</span></h3>
+        <p>Exploratory analysis and visualization to support smarter lending decisions: cleaning, profiling and surfacing risk-relevant patterns.</p>
+        <div class="stack">Python · Pandas · EDA</div>
+      </div>
+      <span class="when">GitHub</span>
+    </a>
+
+  </div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <div class="head"><span class="num">03</span><h2 class="serif">The stack</h2></div>
+  <div class="stackgrid">
+    <div class="stackrow"><h4>data engineering</h4><div class="items">Python, advanced SQL, PySpark, Apache Airflow, Databricks, Snowflake, Delta Lake, ETL/ELT design, medallion architecture</div></div>
+    <div class="stackrow"><h4>databases</h4><div class="items">PostgreSQL, DuckDB, ChromaDB, MySQL</div></div>
+    <div class="stackrow"><h4>cloud &amp; devops</h4><div class="items">AWS S3, Azure, Docker, Linux / CLI, Git, GitLab CI/CD</div></div>
+    <div class="stackrow"><h4>analytics &amp; bi</h4><div class="items">Power BI, Excel, data modelling, data quality &amp; cleaning</div></div>
+    <div class="stackrow"><h4>certifications</h4><div class="items">Google Data Analytics, Microsoft Azure AZ-900, AWS Cloud Practitioner</div></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="head"><span class="num">04</span><h2 class="serif">Get in touch</h2></div>
+  <div class="prose">
+    <p>I'm open to data engineering roles and collaborations in Germany. Email is the fastest way to reach me.</p>
+  </div>
+  <div class="contact-grid">
+    <a class="btn btn-fill" href="mailto:abhi08.de@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      abhi08.de@gmail.com</a>
+    <a class="btn btn-line" href="https://www.linkedin.com/in/abhiaks-cse/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn-line" href="https://github.com/abhi-aks" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="footer">
+  <span>© <span id="yr"></span> Abhishek Kumar Singh</span>
+  <span>Mainz, Germany · built by hand</span>
+</div></div>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
