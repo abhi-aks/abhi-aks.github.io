@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Singh;Abhishek Kumar;;;
+FN:Abhishek Kumar Singh
+TITLE:Data Engineer
+ORG:M.Sc. Computer Science\, TH Bingen
+EMAIL;TYPE=INTERNET,PREF:abhi08.de@gmail.com
+TEL;TYPE=CELL:+49 176 31554253
+URL:https://abhiaks.de
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/abhiaks-cse/
+URL;TYPE=GitHub:https://github.com/abhi-aks
+ADR;TYPE=HOME:;;;Mainz;;;Germany
+NOTE:Data Engineer · ETL/ELT · Python\, PySpark\, Airflow\, Databricks
+END:VCARD

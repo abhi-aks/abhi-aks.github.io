@@ -1,254 +1,468 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abhishek Kumar Singh | Data Engineer</title>
-<meta name="description" content="Abhishek Kumar Singh, Data Engineer based in Mainz, Germany. ETL/ELT pipelines with Python, PySpark, Airflow and Databricks.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek Kumar Singh · Data & AI Engineer</title>
+<meta name="description" content="Abhishek Kumar Singh, Data & AI Engineer in Mainz. Data pipelines and lakehouses, RAG and LLM applications. Open to Werkstudent, internship and trainee roles.">
+<meta property="og:title" content="Abhishek Kumar Singh · Data & AI Engineer">
+<meta property="og:description" content="I build the data that AI can trust. Mainz, Germany.">
+<meta property="og:url" content="https://abhiaks.de/">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F4747'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23F7F4EE'%3Ea.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#f7f5f0; --panel:#fffdf9; --ink:#1c1b18; --soft:#6b675f;
-    --line:#e0ddd3; --accent:#0f6e63; --accent-ink:#0c574e; --max:920px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);
-    line-height:1.65;-webkit-font-smoothing:antialiased;font-size:16px}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-  .serif{font-family:'Fraunces',Georgia,serif}
-  .mono{font-family:'JetBrains Mono',monospace}
-  .label{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--accent-ink)}
-
-  /* nav */
-  nav{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.88);
-    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:500;letter-spacing:.02em}
-  .brand b{color:var(--accent-ink)}
-  .navlinks{display:flex;gap:30px;font-size:.82rem}
-  .navlinks a{font-family:'JetBrains Mono',monospace;color:var(--soft);transition:.15s}
-  .navlinks a:hover{color:var(--accent-ink)}
-  .navlinks .n{color:var(--accent);margin-right:4px}
-  @media(max-width:620px){.navlinks{display:none}}
-
-  /* hero */
-  header{padding:84px 0 60px}
-  .avail{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;
-    font-size:.76rem;color:var(--soft);margin-bottom:30px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
-    box-shadow:0 0 0 0 rgba(15,110,99,.45);animation:pulse 2.4s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,110,99,.4)}70%{box-shadow:0 0 0 9px rgba(15,110,99,0)}100%{box-shadow:0 0 0 0 rgba(15,110,99,0)}}
-  h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(2.5rem,6vw,4.1rem);
-    line-height:1.05;letter-spacing:-.015em;max-width:14ch}
-  h1 em{font-style:italic;color:var(--accent-ink)}
-  .lead{font-size:1.12rem;color:var(--soft);max-width:56ch;margin:26px 0 0}
-  .lead b{color:var(--ink);font-weight:500}
-  .facts{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 30px;
-    font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--soft)}
-  .facts span b{color:var(--ink);font-weight:500}
-  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;
-    font-size:.82rem;padding:12px 20px;border:1px solid var(--ink);transition:.15s}
-  .btn-fill{background:var(--ink);color:var(--paper)}
-  .btn-fill:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
-  .btn-line:hover{background:var(--ink);color:var(--paper)}
-
-  /* sections */
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  .head{display:flex;align-items:baseline;gap:16px;margin-bottom:38px}
-  .head .num{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent)}
-  h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3.4vw,2.3rem);
-    letter-spacing:-.01em}
-
-  .prose{font-size:1.06rem;color:#3a3833;max-width:62ch}
-  .prose p+p{margin-top:16px}
-  .prose b{font-weight:600;color:var(--ink)}
-
-  /* work list */
-  .work a.row{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:baseline;
-    padding:24px 6px;border-top:1px solid var(--line);transition:.18s}
-  .work a.row:last-child{border-bottom:1px solid var(--line)}
-  .work a.row:hover{background:var(--panel);padding-left:16px;padding-right:16px}
-  .work .idx{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent)}
-  .work .mid h3{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.3rem;
-    display:inline-flex;align-items:center;gap:9px}
-  .work .arrow{opacity:0;transition:.18s;color:var(--accent)}
-  .work a.row:hover .arrow{opacity:1;transform:translateX(3px)}
-  .work .mid p{color:var(--soft);font-size:.97rem;margin-top:6px;max-width:64ch}
-  .work .stack{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--soft);
-    margin-top:10px;letter-spacing:.01em}
-  .work .when{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--soft);white-space:nowrap}
-  @media(max-width:620px){.work a.row{grid-template-columns:auto 1fr}.work .when{display:none}}
-
-  /* stack */
-  .stackgrid{display:grid;grid-template-columns:1fr;gap:0}
-  .stackrow{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:18px 0;
-    border-top:1px solid var(--line)}
-  .stackrow:last-child{border-bottom:1px solid var(--line)}
-  .stackrow h4{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.04em;
-    color:var(--accent-ink);font-weight:500;padding-top:2px}
-  .stackrow .items{color:#3a3833;font-size:1rem}
-  @media(max-width:620px){.stackrow{grid-template-columns:1fr;gap:6px}}
-
-  /* phone refinements */
-  @media(max-width:620px){
-    .wrap{padding:0 20px}
-    header{padding:56px 0 48px}
-    section{padding:48px 0}
-    .head{margin-bottom:28px}
-    .cta,.contact-grid{gap:10px}
-    .btn{padding:11px 16px;font-size:.78rem}
-    .contact-grid .btn-fill{width:100%;justify-content:center;word-break:break-all}
-    .facts{gap:8px 20px}
-  }
-
-  /* contact */
-  .contact-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
-  .footer{padding:40px 0 60px;border-top:1px solid var(--line);
-    font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--soft);
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  svg{width:15px;height:15px;vertical-align:-2px}
+/* VOICE: calm, confident, inclusive; a data and AI engineer who builds things people can use.
+   IDEA: a transit map. Raw data rides one line through Bronze, Silver and Gold, then the line splits: Analytics and AI.
+   PICTURE: that branching line, with a train running to the AI terminus.
+   COLOUR and TYPE: ivory and deep teal with a bronze accent (matching the business cards); Fraunces 800 + Manrope.
+   LAYOUT: toolbar, hero map, two-track "what I do", timeline, filterable projects, toolbox, accessibility note, contact. */
+:root{--bg:#F7F4EE;--surface:#FFFFFF;--ink:#172020;--soft:#47534F;--rule:#E1DACB;--accent:#0F4747;--accent-ink:#F7F4EE;--ai:#8A6233;--tint:#EFE9DC;--l-src:#9AA3A1;--l-bronze:#B07A3F;--l-silver:#8E9C9C;--l-gold:#C29A2B;--l-an:#0F4747;--l-ai:#8A6233;--station:#FFFFFF;--focus:#C2410C;
+--font-body:Manrope,system-ui,sans-serif;--font-head:Fraunces,Georgia,serif;--ls:0;--ws:0;--lh:1.6}
+:root[data-theme=dark]{--bg:#0C1716;--surface:#122120;--ink:#EEF3F1;--soft:#AFC1BD;--rule:#24393A;--accent:#8FD3C8;--accent-ink:#0C1716;--ai:#E2C38F;--tint:#16292A;--l-an:#8FD3C8;--l-ai:#E2C38F;--station:#0C1716;--focus:#FFB86B}
+:root[data-contrast=high]{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#000000;--soft:#000000;--rule:#000000;--accent:#003A39;--ai:#5A3A10;--tint:#FFFFFF}
+:root[data-theme=dark][data-contrast=high]{--bg:#000000;--surface:#000000;--ink:#FFFFFF;--soft:#FFFFFF;--rule:#FFFFFF;--accent:#7FF5DF;--accent-ink:#000;--ai:#FFD58A;--tint:#000000}
+:root[data-readable=on]{--font-body:'Atkinson Hyperlegible',Verdana,sans-serif;--font-head:'Atkinson Hyperlegible',Verdana,sans-serif;--ls:.03em;--ws:.12em;--lh:1.85}
+:root[data-size="1"]{font-size:112.5%}:root[data-size="2"]{font-size:125%}
+:root[data-links=on] main a{text-decoration:underline!important;text-decoration-thickness:2px!important}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:var(--lh);letter-spacing:var(--ls);word-spacing:var(--ws);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-head);font-weight:800;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:0}
+h2{font-size:clamp(1.9rem,4vw,2.8rem)}h3{font-size:1.2rem;line-height:1.3}
+p{margin:0;text-wrap:pretty}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--accent);color:var(--accent-ink);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--focus)!important;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:0 1.2rem;border-radius:999px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:700 1rem var(--font-body);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.ico{width:1.15em;height:1.15em;flex:none}
+/* top bar */
+header.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;min-height:68px;padding-block:.4rem}
+.brand{font-family:var(--font-head);font-weight:800;font-size:1.5rem;text-decoration:none;color:var(--accent)}
+nav.links{display:flex;flex-wrap:wrap;gap:.1rem;flex:1}
+nav.links a{flex:none;padding:.55rem .7rem;border-radius:8px;text-decoration:none;color:var(--soft);font-weight:600}
+nav.links a:hover{color:var(--ink);background:var(--tint)}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.tool{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;min-width:44px;padding:0 .8rem;border-radius:999px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);font:700 .9rem var(--font-body);cursor:pointer}
+.tool[aria-pressed=true],.tool[aria-expanded=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{min-height:44px;min-width:46px;border:0;background:transparent;color:var(--ink);font:700 .9rem var(--font-body);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+@media(max-width:820px){nav.links{order:3;flex-basis:100%}.tool .lbl{display:none}}
+/* a11y panel */
+#a11y{border-top:1px solid var(--rule);background:var(--surface)}
+#a11y .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem;padding-block:1.1rem}
+#a11y fieldset{border:0;margin:0;padding:0}#a11y legend{font-weight:700;margin-bottom:.4rem}
+.opt{display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer;font-weight:600}
+.opt input{width:22px;height:22px;accent-color:var(--accent)}
+/* player */
+#player{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.6rem .8rem;border-radius:18px;background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
+#player[hidden]{display:none}
+#player button,#player select{min-height:44px;min-width:44px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--accent-ink) 45%,transparent);background:transparent;color:var(--accent-ink);font:700 .95rem var(--font-body);cursor:pointer;padding:0 .7rem}
+#player select option{color:#111}
+#pstatus{font-weight:600;padding:0 .4rem;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reading{outline:3px dashed var(--ai);outline-offset:10px;border-radius:6px}
+/* hero */
+.hero{padding:clamp(2.2rem,5vw,4.5rem) 0 1.5rem}
+.status{display:inline-flex;align-items:center;gap:.6rem;padding:.35rem .9rem .35rem .65rem;border:1px solid var(--rule);border-radius:999px;font-size:.92rem;font-weight:700;color:var(--soft);background:var(--surface)}
+.status i{width:.65rem;height:.65rem;border-radius:50%;background:#1F9D6B;box-shadow:0 0 0 4px color-mix(in srgb,#1F9D6B 25%,transparent)}
+.hero h1{font-size:clamp(2.5rem,6.6vw,5.4rem);margin:1.2rem 0 1rem;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--ai)}
+.name{font-weight:700;font-size:1.15rem}
+.lead{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--soft);max-width:60ch;margin-top:.3rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.map{margin:clamp(1.6rem,3.5vw,2.8rem) 0 0;background:var(--tint);border-radius:22px;padding:.5rem}
+.map svg{display:block;width:100%;height:auto}.map .v{display:none;max-width:320px;margin:0 auto}
+@media(max-width:640px){.map .h{display:none}.map .v{display:block}}
+.map text{fill:var(--ink);font-family:var(--font-body)}.map .lbl{font-weight:800;font-size:21px}.map .sub{font-size:15px;fill:var(--soft)}
+.caption{color:var(--soft);font-size:.95rem;margin-top:.7rem}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-top:1.6rem}
+.facts div{padding:.9rem 0;border-top:3px solid var(--accent);font-weight:700;line-height:1.35}
+.facts small{display:block;font-weight:500;color:var(--soft);font-size:.9rem;margin-top:.2rem}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* sections */
+section.band{padding:clamp(2.6rem,6vw,4.8rem) 0;border-top:1px solid var(--rule)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.8rem}
+.kicker{display:block;font-family:var(--font-body);font-size:1rem;font-weight:700;color:var(--ai);margin-bottom:.4rem}
+.say{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .9rem;border-radius:999px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);font:600 .9rem var(--font-body);cursor:pointer}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.track{padding:1.6rem;border-radius:20px;background:var(--surface);border:1px solid var(--rule)}
+.track h3{font-size:1.45rem;margin:.5rem 0 .6rem}
+.track ul{margin:1rem 0 0;padding-left:1.2rem;color:var(--soft);display:grid;gap:.35rem}
+.dot{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;border:4px solid var(--l-an)}
+.track.ai .dot{border-color:var(--l-ai)}
+@media(max-width:760px){.tracks{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:0;padding:0;max-width:960px}
+.tl li{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:.3rem 1.6rem;padding:1.3rem 0;border-top:1px solid var(--rule)}
+.tl time{font-weight:800;font-size:1.05rem;white-space:nowrap}.tl .now time{color:var(--accent)}
+.tl .org{color:var(--soft);font-weight:600;margin:.15rem 0 .4rem}
+@media(max-width:640px){.tl li{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1rem}
+.proj{display:flex;flex-direction:column;gap:.6rem;padding:1.4rem;border-radius:18px;background:var(--surface);border:1px solid var(--rule)}
+.tag{align-self:flex-start;font-size:.8rem;font-weight:800;padding:.2rem .6rem;border-radius:999px;background:var(--tint);color:var(--accent)}
+.tag.ai{color:var(--ai)}
+.proj p{color:var(--soft);font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.4rem}
+.chips span{font-size:.82rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--rule)}
+.proj a{font-weight:700;color:var(--accent);text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1.6rem}
+.stack h3{padding-bottom:.4rem;margin-bottom:.6rem;border-bottom:3px solid var(--accent)}
+.stack ul{list-style:none;margin:0;padding:0;display:grid;gap:.2rem;color:var(--soft)}
+.certs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.certs span{padding:.6rem 1rem;border:1px solid var(--rule);border-radius:12px;font-weight:700;background:var(--surface)}
+.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+.access div{padding:1.2rem;border-radius:16px;background:var(--surface);border:1px solid var(--rule)}
+.access strong{display:block;margin-bottom:.3rem}
+.access p{color:var(--soft);font-size:1rem}
+.contact{background:var(--accent);color:var(--accent-ink);border-radius:24px;padding:clamp(1.6rem,5vw,3.2rem)}
+.contact h2{color:var(--accent-ink)}
+.contact p{max-width:58ch;margin:.8rem 0 1.4rem;opacity:.92}
+.contact .btn{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+.contact .btn.ghost{background:transparent;color:var(--accent-ink);border-color:var(--accent-ink)}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.6rem 1.2rem;margin-top:1.6rem}
+.rows a{display:block;padding:.8rem 0;border-top:1px solid color-mix(in srgb,var(--accent-ink) 35%,transparent);text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.rows small{display:block;font-weight:500;opacity:.8;font-size:.88rem}
+footer{padding:2rem 0 6rem;color:var(--soft);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.train{display:none}}
+:root[data-motion=off] .train{display:none}:root[data-motion=off]{scroll-behavior:auto}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-<nav><div class="wrap">
-  <a href="#" class="brand">abhishek<b>.</b>singh</a>
-  <div class="navlinks">
-    <a href="#about"><span class="n">01</span>about</a>
-    <a href="#work"><span class="n">02</span>work</a>
-    <a href="#stack"><span class="n">03</span>stack</a>
-    <a href="#contact"><span class="n">04</span>contact</a>
-  </div>
-</div></nav>
+<header class="bar">
+<div class="wrap">
+<a class="brand" href="#top" aria-label="abhiaks.de, home">aks.</a>
+<nav class="links" aria-label="Sections">
+<a href="#what" data-i18n="n_what">What I do</a>
+<a href="#route" data-i18n="n_route">Experience</a>
+<a href="#work" data-i18n="n_work">Projects</a>
+<a href="#stack" data-i18n="n_stack">Toolbox</a>
+<a href="#contact" data-i18n="n_contact">Contact</a>
+</nav>
+<div class="tools">
+<div class="seg" role="group" aria-label="Language / Sprache">
+<button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+<button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button>
+</div>
+<button type="button" class="tool" id="themeBtn" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl" data-i18n="t_night">Night</span></button>
+<button type="button" class="tool" id="listenBtn" aria-pressed="false" aria-controls="player"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="lbl" data-i18n="t_listen">Listen</span></button>
+<button type="button" class="tool" id="a11yBtn" aria-expanded="false" aria-controls="a11y"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg><span class="lbl" data-i18n="t_a11y">Accessibility</span></button>
+</div>
+</div>
+<div id="a11y" hidden>
+<div class="wrap">
+<fieldset><legend data-i18n="a_size">Text size</legend>
+<div class="seg" role="group" aria-label="Text size">
+<button type="button" data-size="0" aria-pressed="true">A</button>
+<button type="button" data-size="1" aria-pressed="false" style="font-size:1.05rem">A+</button>
+<button type="button" data-size="2" aria-pressed="false" style="font-size:1.2rem">A++</button>
+</div></fieldset>
+<fieldset><legend data-i18n="a_view">Reading</legend>
+<label class="opt"><input type="checkbox" id="optContrast"><span data-i18n="a_contrast">High contrast</span></label>
+<label class="opt"><input type="checkbox" id="optReadable"><span data-i18n="a_readable">Easy-to-read font</span></label>
+</fieldset>
+<fieldset><legend data-i18n="a_more">More</legend>
+<label class="opt"><input type="checkbox" id="optLinks"><span data-i18n="a_links">Underline all links</span></label>
+<label class="opt"><input type="checkbox" id="optMotion"><span data-i18n="a_motion">Stop animations</span></label>
+</fieldset>
+<fieldset><legend class="sr">Reset</legend>
+<button type="button" class="tool" id="resetBtn" data-i18n="a_reset">Reset all</button>
+</fieldset>
+</div>
+</div>
+</header>
 
-<header><div class="wrap">
-  <span class="avail"><span class="dot"></span>Open to data engineering roles · Mainz, Germany</span>
-  <h1 class="serif">Data engineer who turns <em>messy data</em> into clean answers.</h1>
-  <p class="lead">I'm Abhishek. I build <b>ETL/ELT pipelines</b> with Python, PySpark, Airflow and Databricks, taking inconsistent multi-source data and shaping it into structured, queryable datasets. Right now I'm a CS master's student, sharpening my data engineering and cloud skills one project at a time.</p>
-  <div class="facts">
-    <span><b>M.Sc.</b> Computer Science, TH Bingen</span>
-    <span><b>German</b> conversational · B1 next month</span>
-    <span><b>ex-</b>Cognizant</span>
-  </div>
-  <div class="cta">
-    <a class="btn btn-fill" href="#work">See the work</a>
-    <a class="btn btn-line" href="Abhishek_Singh_Resume.pdf" download>Résumé (PDF)
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg></a>
-  </div>
-</div></header>
+<div id="player" hidden role="region" aria-label="Read aloud">
+<button type="button" id="pPrev" aria-label="Previous section">⏮</button>
+<button type="button" id="pPlay" aria-label="Pause">⏸</button>
+<button type="button" id="pNext" aria-label="Next section">⏭</button>
+<label class="sr" for="pRate">Speed</label>
+<select id="pRate"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option></select>
+<span id="pstatus" aria-live="polite"></span>
+<button type="button" id="pStop" data-i18n="p_stop">Stop</button>
+</div>
 
-<section id="about"><div class="wrap">
-  <div class="head"><span class="num">01</span><h2 class="serif">About</h2></div>
-  <div class="prose">
-    <p>My data work started at <b>Cognizant</b>, where I built and maintained ETL/ELT pipelines that pulled together multiple sources, automated recurring reporting in Python, and added data-quality checks so the numbers downstream could be trusted. A lot of it lived in Linux and Git, in close collaboration with the rest of the team.</p>
-    <p>Since moving to Germany for my master's, I've gone deeper into the modern data stack through projects I actually shipped: medallion-architecture pipelines on Databricks and Delta Lake, an Airflow-orchestrated pipeline running in Docker, and a retrieval-augmented generation system built on a custom dataset. I'm steadily picking up more cloud and DevOps along the way.</p>
-    <p>I live in Mainz and can hold everyday conversations in German. I'm sitting <b>B1 next month</b> and aiming for <b>B2 by the end of this year</b>.</p>
-  </div>
-</div></section>
+<main id="main">
+<div class="hero wrap" id="top" data-speak>
+<span class="status"><i aria-hidden="true"></i><span data-i18n="status">Werkstudent. Internship. Trainee. Immediate availability.</span></span>
+<h1 data-i18n-html="title">I build the data that <em>AI</em> can trust.</h1>
+<p class="name">Abhishek Kumar Singh · <span data-i18n="role">Data & AI Engineer</span></p>
+<p class="lead" data-i18n="lead">From raw sources to clean lakehouse layers, and from there into analytics and AI: retrieval-augmented assistants, multilingual search and LLM automation. M.Sc. Computer Science at TH Bingen, based in Mainz.</p>
+<div class="cta">
+<a class="btn" href="#work" data-i18n="see">See projects</a>
+<a class="btn ghost" href="https://abhiaks.de/Abhishek_Singh_Resume.pdf" data-i18n="cv">Download résumé</a>
+</div>
+<figure class="map">
+<svg class="h" viewBox="0 0 1000 320" role="img" aria-labelledby="mapd">
+<desc id="mapd">A transit map of a data platform. Sources flow through Bronze, Silver and Gold. After Gold the line splits: one branch to Analytics, one to AI.</desc>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
+<path d="M40 70H130L220 160M40 160H220M40 250H130L220 160" stroke="var(--l-src)"/>
+<path d="M220 160H430" stroke="var(--l-bronze)"/><path d="M430 160H620" stroke="var(--l-silver)"/>
+<path d="M620 160H700" stroke="var(--l-gold)"/>
+<path d="M700 160L790 70H900" stroke="var(--l-an)"/><path d="M700 160L790 250H900" stroke="var(--l-ai)"/>
+</g>
+<g fill="var(--station)" stroke="var(--ink)" stroke-width="6"><circle cx="220" cy="160" r="15"/><circle cx="430" cy="160" r="13"/><circle cx="620" cy="160" r="13"/><circle cx="900" cy="70" r="18"/><circle cx="900" cy="250" r="18"/></g>
+<circle cx="900" cy="250" r="7" fill="var(--l-ai)"/><circle cx="900" cy="70" r="7" fill="var(--l-an)"/>
+<text class="lbl" x="40" y="50" data-i18n="m_api">APIs</text><text class="lbl" x="40" y="140" data-i18n="m_files">Files</text><text class="lbl" x="40" y="292" data-i18n="m_db">Databases</text>
+<text class="lbl" x="238" y="205">Bronze</text><text class="sub" x="238" y="227" data-i18n="m_raw">raw</text>
+<text class="lbl" x="430" y="205" text-anchor="middle">Silver</text><text class="sub" x="430" y="227" text-anchor="middle" data-i18n="m_clean">clean, validated</text>
+<text class="lbl" x="620" y="205" text-anchor="middle">Gold</text><text class="sub" x="620" y="227" text-anchor="middle" data-i18n="m_model">modelled</text>
+<text class="lbl" x="900" y="34" text-anchor="middle" data-i18n="m_an">Analytics</text>
+<text class="lbl" x="900" y="298" text-anchor="middle" data-i18n="m_ai">AI · RAG &amp; LLMs</text>
+<circle class="train" r="8" fill="var(--ink)"><animateMotion dur="7s" repeatCount="indefinite" path="M40 160H700L790 250H900"/></circle>
+</svg>
+<svg class="v" viewBox="0 0 360 600" role="img" aria-label="Data platform map: sources, Bronze, Silver, Gold, then Analytics and AI">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
+<path d="M60 44V90L180 210M180 44V210M300 44V90L180 210" stroke="var(--l-src)"/>
+<path d="M180 210V290" stroke="var(--l-bronze)"/><path d="M180 290V370" stroke="var(--l-silver)"/><path d="M180 370V400" stroke="var(--l-gold)"/>
+<path d="M180 400L100 480V510" stroke="var(--l-an)"/><path d="M180 400L260 480V510" stroke="var(--l-ai)"/>
+</g>
+<g fill="var(--station)" stroke="var(--ink)" stroke-width="6"><circle cx="180" cy="210" r="15"/><circle cx="180" cy="290" r="13"/><circle cx="180" cy="370" r="13"/><circle cx="100" cy="510" r="18"/><circle cx="260" cy="510" r="18"/></g>
+<circle cx="100" cy="510" r="7" fill="var(--l-an)"/><circle cx="260" cy="510" r="7" fill="var(--l-ai)"/>
+<text class="lbl" x="8" y="28" style="font-size:18px" data-i18n="m_api">APIs</text><text class="lbl" x="180" y="28" text-anchor="middle" style="font-size:18px" data-i18n="m_files">Files</text><text class="lbl" x="352" y="28" text-anchor="end" style="font-size:18px" data-i18n="m_db">Databases</text>
+<text class="lbl" x="204" y="216">Bronze</text><text class="lbl" x="202" y="296">Silver</text><text class="lbl" x="202" y="376">Gold</text>
+<text class="lbl" x="100" y="556" text-anchor="middle" data-i18n="m_an">Analytics</text><text class="lbl" x="260" y="556" text-anchor="middle">AI</text>
+<circle class="train" r="8" fill="var(--ink)"><animateMotion dur="7s" repeatCount="indefinite" path="M180 44V400L260 480V510"/></circle>
+</svg>
+</figure>
+<p class="caption" data-i18n="caption">Every pipeline is a line, every layer a station. Good data reaches two destinations: analytics people can read, and AI they can trust.</p>
+<div class="facts">
+<div data-i18n-html="f1">M.Sc. Computer Science<small>TH Bingen</small></div>
+<div data-i18n-html="f2">~2 years industry<small>Cognizant, 2021 – 2023</small></div>
+<div data-i18n-html="f3">Deutsch B1 (telc)<small>English C1</small></div>
+<div data-i18n-html="f4">3 certifications<small>AWS · Azure · Google</small></div>
+</div>
+</div>
 
-<section id="work"><div class="wrap">
-  <div class="head"><span class="num">02</span><h2 class="serif">Selected work</h2></div>
-  <div class="work">
+<section class="band" id="what" data-speak>
+<div class="wrap">
+<div class="head"><h2><span class="kicker" data-i18n="k_what">Two tracks, one platform</span><span data-i18n="h_what">What I do</span></h2><button type="button" class="say" data-say="what"><span aria-hidden="true">🔊</span> <span data-i18n="say">Listen to this section</span></button></div>
+<div class="tracks" id="tracks"></div>
+</div>
+</section>
 
-    <a class="row" href="https://github.com/abhi-aks" target="_blank" rel="noopener">
-      <span class="idx">01</span>
-      <div class="mid">
-        <h3>Medallion ETL Pipeline <span class="arrow">→</span></h3>
-        <p>End-to-end ETL using a bronze/silver/gold medallion architecture to ingest and standardize inconsistent multi-source data for OLAP analytics, with deduplication, schema validation and quality checks.</p>
-        <div class="stack">Databricks · PySpark · Delta Lake · AWS S3</div>
-      </div>
-      <span class="when">Mar 2026</span>
-    </a>
+<section class="band" id="route" data-speak>
+<div class="wrap">
+<div class="head"><h2><span class="kicker" data-i18n="k_route">Experience</span><span data-i18n="h_route">The route so far</span></h2><button type="button" class="say" data-say="route"><span aria-hidden="true">🔊</span> <span data-i18n="say">Listen to this section</span></button></div>
+<ol class="tl" id="tl"></ol>
+</div>
+</section>
 
-    <a class="row" href="https://github.com/abhi-aks/ETL-Crypto" target="_blank" rel="noopener">
-      <span class="idx">02</span>
-      <div class="mid">
-        <h3>ETL Crypto Pipeline <span class="arrow">→</span></h3>
-        <p>Pulls crypto prices from two REST APIs, merges them on a primary key and loads into a Dockerized PostgreSQL database via Airflow, with monitoring and error handling built in.</p>
-        <div class="stack">Airflow · PostgreSQL · Docker · Python</div>
-      </div>
-      <span class="when">Nov 2025</span>
-    </a>
-
-    <a class="row" href="https://github.com/abhi-aks/studybridge" target="_blank" rel="noopener">
-      <span class="idx">03</span>
-      <div class="mid">
-        <h3>StudyBridge — RAG system <span class="arrow">→</span></h3>
-        <p>A retrieval-augmented chatbot over a custom university dataset, giving context-aware, up-to-date answers on top of an LLM using LangChain and a vector store.</p>
-        <div class="stack">LangChain · ChromaDB · Mistral · Python</div>
-      </div>
-      <span class="when">Feb 2025</span>
-    </a>
-
-    <a class="row" href="https://github.com/abhi-aks/ETL-Pipeline" target="_blank" rel="noopener">
-      <span class="idx">04</span>
-      <div class="mid">
-        <h3>Autonomous Weather ETL <span class="arrow">→</span></h3>
-        <p>A self-running ETL pipeline for weather data: scheduled ingestion, transformation and loading, built to be repeatable in pure Python.</p>
-        <div class="stack">Python · ETL · Automation</div>
-      </div>
-      <span class="when">GitHub</span>
-    </a>
-
-    <a class="row" href="https://github.com/abhi-aks/Job-Insights" target="_blank" rel="noopener">
-      <span class="idx">05</span>
-      <div class="mid">
-        <h3>Job Insights Dashboard <span class="arrow">→</span></h3>
-        <p>A Power BI dashboard on roles across the data field: trends, skill demand and comparisons in one interactive report.</p>
-        <div class="stack">Power BI · Data Viz · Analytics</div>
-      </div>
-      <span class="when">GitHub</span>
-    </a>
-
-    <a class="row" href="https://github.com/abhi-aks/BankDataAnalysis" target="_blank" rel="noopener">
-      <span class="idx">06</span>
-      <div class="mid">
-        <h3>Bank Loan Data Analysis <span class="arrow">→</span></h3>
-        <p>Exploratory analysis and visualization to support smarter lending decisions: cleaning, profiling and surfacing risk-relevant patterns.</p>
-        <div class="stack">Python · Pandas · EDA</div>
-      </div>
-      <span class="when">GitHub</span>
-    </a>
-
-  </div>
-</div></section>
-
-<section id="stack"><div class="wrap">
-  <div class="head"><span class="num">03</span><h2 class="serif">The stack</h2></div>
-  <div class="stackgrid">
-    <div class="stackrow"><h4>data engineering</h4><div class="items">Python, advanced SQL, PySpark, Apache Airflow, Databricks, Snowflake, Delta Lake, ETL/ELT design, medallion architecture</div></div>
-    <div class="stackrow"><h4>databases</h4><div class="items">PostgreSQL, DuckDB, ChromaDB, MySQL</div></div>
-    <div class="stackrow"><h4>cloud &amp; devops</h4><div class="items">AWS S3, Azure, Docker, Linux / CLI, Git, GitLab CI/CD</div></div>
-    <div class="stackrow"><h4>analytics &amp; bi</h4><div class="items">Power BI, Excel, data modelling, data quality &amp; cleaning</div></div>
-    <div class="stackrow"><h4>certifications</h4><div class="items">Google Data Analytics, Microsoft Azure AZ-900, AWS Cloud Practitioner</div></div>
-  </div>
-</div></section>
-
-<section id="contact"><div class="wrap">
-  <div class="head"><span class="num">04</span><h2 class="serif">Get in touch</h2></div>
-  <div class="prose">
-    <p>I'm open to data engineering roles and collaborations in Germany. Email is the fastest way to reach me.</p>
-  </div>
-  <div class="contact-grid">
-    <a class="btn btn-fill" href="mailto:abhi08.de@gmail.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-      abhi08.de@gmail.com</a>
-    <a class="btn btn-line" href="https://www.linkedin.com/in/abhiaks-cse/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn btn-line" href="https://github.com/abhi-aks" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</div></section>
-
-<div class="wrap"><div class="footer">
-  <span>© <span id="yr"></span> Abhishek Kumar Singh</span>
-  <span>Mainz, Germany · built by hand</span>
+<section class="band" id="work" data-speak>
+<div class="wrap">
+<div class="head"><h2><span class="kicker" data-i18n="k_work">Projects</span><span data-i18n="h_work">Selected work</span></h2>
+<div class="filters" role="group" aria-label="Filter projects" id="filters">
+<button type="button" class="tool" data-f="all" aria-pressed="true" data-i18n="f_all">All</button>
+<button type="button" class="tool" data-f="data" aria-pressed="false" data-i18n="f_data">Data</button>
+<button type="button" class="tool" data-f="ai" aria-pressed="false" data-i18n="f_ai">AI</button>
 </div></div>
+<p class="sr" id="countMsg" aria-live="polite"></p>
+<div class="grid" id="projects"></div>
+</div>
+</section>
 
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<section class="band" id="stack" data-speak>
+<div class="wrap">
+<div class="head"><h2><span class="kicker" data-i18n="k_stack">Toolbox</span><span data-i18n="h_stack">What I build with</span></h2></div>
+<div class="stack" id="skills"></div>
+<div class="certs"><span>Google Data Analytics</span><span>Microsoft Azure Fundamentals (AZ-900)</span><span>AWS Certified Cloud Practitioner</span></div>
+</div>
+</section>
+
+<section class="band" id="access" data-speak>
+<div class="wrap">
+<div class="head"><h2><span class="kicker" data-i18n="k_acc">Built for everyone</span><span data-i18n="h_acc">Accessibility on this site</span></h2></div>
+<div class="access">
+<div><strong data-i18n="ac1t">Listen instead of read</strong><p data-i18n="ac1">Press Listen to hear the whole page, or a single section, in English or German. Pause, skip and change the speed.</p></div>
+<div><strong data-i18n="ac2t">Adjust what you see</strong><p data-i18n="ac2">Larger text, high contrast, an easy-to-read font designed for low vision, and day or night colours.</p></div>
+<div><strong data-i18n="ac3t">Keyboard and screen readers</strong><p data-i18n="ac3">Every control works with the keyboard, focus is always visible, and the page uses proper headings and landmarks.</p></div>
+<div><strong data-i18n="ac4t">Calm by choice</strong><p data-i18n="ac4">Animations stop if your device asks for reduced motion, or with one switch in the Accessibility menu.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="contact" data-speak>
+<div class="wrap">
+<div class="contact">
+<h2 data-i18n="h_contact">Let's build your next data or AI product.</h2>
+<p data-i18n="c_text">Open to Werkstudent, internship and trainee roles in data engineering and AI, in the Rhein-Main region. I can start immediately. Email works best.</p>
+<div class="cta" style="margin-top:0">
+<a class="btn" href="mailto:abhi08.de@gmail.com" data-i18n="c_mail">Email me</a>
+<a class="btn ghost" href="abhishek-kumar-singh.vcf" download data-i18n="c_vcf">Save contact (vCard)</a>
+</div>
+<div class="rows">
+<a href="mailto:abhi08.de@gmail.com"><small>Email</small>abhi08.de@gmail.com</a>
+<a href="tel:+4917631554253"><small data-i18n="c_phone">Phone</small>+49 176 31554253</a>
+<a href="https://www.linkedin.com/in/abhiaks-cse/"><small>LinkedIn</small>in/abhiaks-cse</a>
+<a href="https://github.com/abhi-aks"><small>GitHub</small>github.com/abhi-aks</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Abhishek Kumar Singh · Mainz, Germany</span><span data-i18n="foot">Hand-built, served from GitHub Pages.</span></div></footer>
+
+<script>
+{
+const T={
+en:{skip:"Skip to content",n_what:"What I do",n_route:"Experience",n_work:"Projects",n_stack:"Toolbox",n_contact:"Contact",t_night:"Night",t_day:"Day",t_listen:"Listen",t_a11y:"Accessibility",
+a_size:"Text size",a_view:"Reading",a_contrast:"High contrast",a_readable:"Easy-to-read font",a_more:"More",a_links:"Underline all links",a_motion:"Stop animations",a_reset:"Reset all",p_stop:"Stop",
+status:"Werkstudent. Internship. Trainee. Immediate availability.",title:"I build the data that <em>AI</em> can trust.",role:"Data & AI Engineer",
+lead:"From raw sources to clean lakehouse layers, and from there into analytics and AI: retrieval-augmented assistants, multilingual search and LLM automation. M.Sc. Computer Science at TH Bingen, based in Mainz.",
+see:"See projects",cv:"Download résumé",m_api:"APIs",m_files:"Files",m_db:"Databases",m_raw:"raw",m_clean:"clean, validated",m_model:"modelled",m_an:"Analytics",m_ai:"AI · RAG & LLMs",
+caption:"Every pipeline is a line, every layer a station. Good data reaches two destinations: analytics people can read, and AI they can trust.",
+f1:"M.Sc. Computer Science<small>TH Bingen</small>",f2:"~2 years industry<small>Cognizant, 2021 – 2023</small>",f3:"Deutsch B1 (telc)<small>English C1</small>",f4:"3 certifications<small>AWS · Azure · Google</small>",
+k_what:"Two tracks, one platform",h_what:"What I do",say:"Listen to this section",k_route:"Experience",h_route:"The route so far",k_work:"Projects",h_work:"Selected work",f_all:"All",f_data:"Data",f_ai:"AI",
+k_stack:"Toolbox",h_stack:"What I build with",k_acc:"Built for everyone",h_acc:"Accessibility on this site",
+ac1t:"Listen instead of read",ac1:"Press Listen to hear the whole page, or a single section, in English or German. Pause, skip and change the speed.",
+ac2t:"Adjust what you see",ac2:"Larger text, high contrast, an easy-to-read font designed for low vision, and day or night colours.",
+ac3t:"Keyboard and screen readers",ac3:"Every control works with the keyboard, focus is always visible, and the page uses proper headings and landmarks.",
+ac4t:"Calm by choice",ac4:"Animations stop if your device asks for reduced motion, or with one switch in the Accessibility menu.",
+h_contact:"Let's build your next data or AI product.",c_text:"Open to Werkstudent, internship and trainee roles in data engineering and AI, in the Rhein-Main region. I can start immediately. Email works best.",
+c_mail:"Email me",c_vcf:"Save contact (vCard)",c_phone:"Phone",foot:"Hand-built, served from GitHub Pages.",gh:"View on GitHub",
+reading:"Reading: ",paused:"Paused",done:"Finished",nospeech:"Read-aloud is not supported in this browser.",shown:n=>`${n} projects shown`,pause:"Pause",play:"Play"},
+de:{skip:"Zum Inhalt springen",n_what:"Schwerpunkte",n_route:"Werdegang",n_work:"Projekte",n_stack:"Werkzeuge",n_contact:"Kontakt",t_night:"Nacht",t_day:"Tag",t_listen:"Vorlesen",t_a11y:"Barrierefreiheit",
+a_size:"Schriftgröße",a_view:"Lesen",a_contrast:"Hoher Kontrast",a_readable:"Leicht lesbare Schrift",a_more:"Weitere",a_links:"Alle Links unterstreichen",a_motion:"Animationen stoppen",a_reset:"Alles zurücksetzen",p_stop:"Stopp",
+status:"Werkstudent. Praktikum. Trainee. Sofort verfügbar.",title:"Ich baue die Daten, denen <em>KI</em> vertrauen kann.",role:"Data & AI Engineer",
+lead:"Von Rohdaten über saubere Lakehouse-Schichten bis zu Analytics und KI: RAG-Assistenten, mehrsprachige Suche und LLM-Automatisierung. Masterstudent Informatik an der TH Bingen, wohnhaft in Mainz.",
+see:"Projekte ansehen",cv:"Lebenslauf herunterladen",m_api:"APIs",m_files:"Dateien",m_db:"Datenbanken",m_raw:"roh",m_clean:"bereinigt, validiert",m_model:"modelliert",m_an:"Analytics",m_ai:"KI · RAG & LLMs",
+caption:"Jede Pipeline ist eine Linie, jede Schicht eine Station. Gute Daten erreichen zwei Ziele: Analysen, die Menschen verstehen, und KI, der sie vertrauen können.",
+f1:"M.Sc. Informatik<small>TH Bingen</small>",f2:"~2 Jahre Praxis<small>Cognizant, 2021 – 2023</small>",f3:"Deutsch B1 (telc)<small>Englisch C1</small>",f4:"3 Zertifikate<small>AWS · Azure · Google</small>",
+k_what:"Zwei Schwerpunkte, eine Plattform",h_what:"Was ich mache",say:"Diesen Abschnitt vorlesen",k_route:"Werdegang",h_route:"Mein bisheriger Weg",k_work:"Projekte",h_work:"Ausgewählte Projekte",f_all:"Alle",f_data:"Daten",f_ai:"KI",
+k_stack:"Werkzeugkasten",h_stack:"Womit ich baue",k_acc:"Für alle gebaut",h_acc:"Barrierefreiheit auf dieser Seite",
+ac1t:"Hören statt lesen",ac1:"Mit „Vorlesen“ hören Sie die ganze Seite oder einen Abschnitt, auf Deutsch oder Englisch. Pausieren, springen und Tempo ändern.",
+ac2t:"Darstellung anpassen",ac2:"Größere Schrift, hoher Kontrast, eine für Sehbehinderung entwickelte Schrift sowie Tag- und Nachtfarben.",
+ac3t:"Tastatur und Screenreader",ac3:"Alle Bedienelemente funktionieren per Tastatur, der Fokus ist immer sichtbar, und die Seite nutzt saubere Überschriften und Landmarken.",
+ac4t:"Ruhig auf Wunsch",ac4:"Animationen stoppen automatisch, wenn Ihr Gerät reduzierte Bewegung wünscht, oder mit einem Schalter im Menü Barrierefreiheit.",
+h_contact:"Lassen Sie uns Ihr nächstes Daten- oder KI-Produkt bauen.",c_text:"Offen für Werkstudenten-, Praktikums- und Trainee-Stellen in Data Engineering und KI im Rhein-Main-Gebiet. Ich kann sofort starten. Am besten per E-Mail.",
+c_mail:"E-Mail schreiben",c_vcf:"Kontakt speichern (vCard)",c_phone:"Telefon",foot:"Von Hand gebaut, ausgeliefert über GitHub Pages.",gh:"Auf GitHub ansehen",
+reading:"Lese: ",paused:"Pausiert",done:"Fertig",nospeech:"Vorlesen wird von diesem Browser nicht unterstützt.",shown:n=>`${n} Projekte angezeigt`,pause:"Pause",play:"Abspielen"}};
+const TRACKS=[
+{c:"",h:{en:"Data Engineering",de:"Data Engineering"},p:{en:"Pipelines that turn messy sources into reliable, modelled data.",de:"Pipelines, die chaotische Quellen in verlässliche, modellierte Daten verwandeln."},
+ i:{en:["ETL/ELT with Python, SQL and PySpark","Lakehouse layers on Databricks and Delta Lake","Orchestration with Airflow, Docker and CI/CD","Data-quality checks, deduplication, schema validation"],de:["ETL/ELT mit Python, SQL und PySpark","Lakehouse-Schichten mit Databricks und Delta Lake","Orchestrierung mit Airflow, Docker und CI/CD","Datenqualität, Deduplizierung, Schemavalidierung"]}},
+{c:"ai",h:{en:"Applied AI",de:"Angewandte KI"},p:{en:"AI that answers from your own data, and is measured before it ships.",de:"KI, die aus Ihren eigenen Daten antwortet und vor dem Einsatz gemessen wird."},
+ i:{en:["Retrieval-augmented generation (RAG) assistants","Multilingual German/English retrieval with embeddings","Multi-agent systems: search, read, write, critique","Evaluation with RAGAS, deployment with Docker"],de:["RAG-Assistenten (Retrieval-Augmented Generation)","Mehrsprachiges Retrieval Deutsch/Englisch mit Embeddings","Multi-Agenten-Systeme: suchen, lesen, schreiben, prüfen","Evaluation mit RAGAS, Deployment mit Docker"]}}];
+const TL=[
+{now:1,d:{en:"Now",de:"Aktuell"},r:{en:"M.Sc. Computer Science",de:"M.Sc. Informatik"},o:"TH Bingen · Germany",t:{en:"Lakehouse pipelines, orchestration and retrieval-augmented AI in coursework and projects.",de:"Lakehouse-Pipelines, Orchestrierung und RAG-Systeme in Studium und Projekten."}},
+{d:{en:"Dec 2021 – May 2023",de:"Dez. 2021 – Mai 2023"},r:{en:"Junior Software Engineer",de:"Junior Software Engineer"},o:"Cognizant Technology Solutions · India",t:{en:"Built and maintained multi-source ETL/ELT pipelines, automated Python-based reporting, added data-quality checks and supported ServiceNow ITSM workflows.",de:"Aufbau und Pflege von ETL/ELT-Pipelines aus mehreren Quellen, Automatisierung von Python-Reports, Datenqualitätsprüfungen und Unterstützung von ServiceNow-ITSM-Prozessen."}},
+{d:{en:"Jul 2021 – Dec 2021",de:"Jul. 2021 – Dez. 2021"},r:{en:"Programmer Analyst Trainee",de:"Programmer Analyst Trainee"},o:"Cognizant Technology Solutions · India",t:{en:"Graduate trainee programme at Cognizant.",de:"Traineeprogramm für Hochschulabsolventen bei Cognizant."}},
+{d:{en:"2017 – 2021",de:"2017 – 2021"},r:{en:"B.Tech Computer Science",de:"B.Tech Informatik"},o:"Lovely Professional University · India",t:{en:"",de:""}}];
+const P=[
+{k:"ai",t:"StudyBridge · Multilingual RAG",s:["RAG","LLaMA 3.3 · Groq","multilingual-e5","ChromaDB","RAGAS","Docker"],u:"https://github.com/abhi-aks/Studybridge",
+ d:{en:"An English/German assistant for TH Bingen students that answers questions about visa steps, dorms and module handbooks from the university's official PDFs: multilingual-e5 embeddings in ChromaDB, MMR retrieval and LLaMA 3.3 70B with streamed answers. Evaluated with keyword tests and RAGAS, deployed with Docker on Hugging Face Spaces.",de:"Ein Englisch/Deutsch-Assistent für Studierende der TH Bingen, der Fragen zu Visum, Wohnheimen und Modulhandbüchern aus den offiziellen PDFs der Hochschule beantwortet: multilingual-e5-Embeddings in ChromaDB, MMR-Retrieval und LLaMA 3.3 70B mit gestreamten Antworten. Evaluiert mit Keyword-Tests und RAGAS, per Docker auf Hugging Face Spaces bereitgestellt."}},
+{k:"ai",t:"Multi-Agent Research System",s:["LangChain agents","GPT-OSS 20B · Groq","Exa search","BeautifulSoup"],u:"https://github.com/abhi-aks/multiagent-research-system",
+ d:{en:"Four AI agents research any topic as a team: a search agent finds sources with Exa, a reader agent picks and scrapes the best one, a writer drafts a structured report with citations, and a critic scores it out of 10 with concrete improvements.",de:"Vier KI-Agenten recherchieren jedes Thema im Team: Ein Such-Agent findet Quellen mit Exa, ein Lese-Agent wählt und extrahiert die beste, ein Writer erstellt einen strukturierten Bericht mit Quellen, und ein Kritiker bewertet ihn mit Punkten von 1 bis 10 und konkreten Verbesserungen."}},
+{k:"data",t:"Business Merger · Medallion Lakehouse",s:["Databricks","PySpark","Delta Lake","AWS S3","Unity Catalog"],u:"https://github.com/abhi-aks/business-merger",
+ d:{en:"A sports-equipment company acquires a nutrition brand whose sales data doesn't fit. A Databricks Bronze, Silver and Gold pipeline cleans and standardises the acquired company's full and incremental loads from AWS S3, merges them into the parent's Gold tables and feeds one shared sales dashboard.",de:"Ein Sportartikelhersteller übernimmt eine Nutrition-Marke, deren Verkaufsdaten nicht passen. Eine Databricks-Pipeline mit Bronze-, Silver- und Gold-Schicht bereinigt und vereinheitlicht die Voll- und Inkrementalladungen aus AWS S3, führt sie in die Gold-Tabellen des Mutterkonzerns zusammen und speist ein gemeinsames Sales-Dashboard."}},
+{k:"data",t:"ETL Crypto Pipeline",s:["Python","REST APIs","Airflow","PostgreSQL","Docker"],u:"https://github.com/abhi-aks/ETL-Crypto",
+ d:{en:"Fetches cryptocurrency prices from two different API sources, reconciles the small price differences and loads the result into PostgreSQL, orchestrated with Airflow in Docker.",de:"Holt Kryptowährungskurse aus zwei verschiedenen API-Quellen, gleicht die kleinen Preisunterschiede ab und lädt das Ergebnis nach PostgreSQL, orchestriert mit Airflow in Docker."}},
+{k:"data",t:"Autonomous Weather ETL",s:["Python","ETL","Scheduling"],u:"https://github.com/abhi-aks/ETL-Pipeline",
+ d:{en:"A complete, autonomous ETL pipeline for weather data: extract, transform and load on a schedule, in pure Python.",de:"Eine vollständige, autonome ETL-Pipeline für Wetterdaten: Extrahieren, Transformieren und Laden nach Zeitplan, in reinem Python."}},
+{k:"data",t:"Job Insights Dashboard",s:["Power BI","Data visualisation"],u:"https://github.com/abhi-aks/Job-Insights",
+ d:{en:"A Power BI dashboard with insights into jobs in the data field: roles, trends and skill demand.",de:"Ein Power-BI-Dashboard mit Einblicken in Jobs im Datenbereich: Rollen, Trends und gefragte Skills."}},
+{k:"data",t:"Bank Loan Data Analysis",s:["Python","Pandas","Jupyter","EDA"],u:"https://github.com/abhi-aks/BankDataAnalysis",
+ d:{en:"Exploratory data analysis and visualisation that helps a bank make informed decisions about granting loans.",de:"Explorative Datenanalyse mit Visualisierung, die einer Bank hilft, fundierte Entscheidungen über Kreditvergaben zu treffen."}}];
+const S=[
+{h:{en:"Data engineering",de:"Data Engineering"},i:["Python","Advanced SQL","PySpark","Airflow","Databricks","Snowflake","Delta Lake","dbt-style modelling"]},
+{h:{en:"AI & LLMs",de:"KI & LLMs"},i:["RAG pipelines","LangChain agents","Multi-agent workflows","n8n","Embeddings (multilingual-e5, BGE-M3)","Vector stores (ChromaDB, Supabase)","LLaMA 3.3, GPT-OSS, Mistral, GPT-4 (via Groq & APIs)","RAGAS evaluation"]},
+{h:{en:"Cloud & DevOps",de:"Cloud & DevOps"},i:["AWS S3","Azure","Docker","Hugging Face Spaces","Linux / CLI","Git, GitLab CI/CD"]},
+{h:{en:"Analytics & BI",de:"Analytics & BI"},i:["Power BI","Excel","Data modelling","Data quality"]}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const root=document.documentElement;let L='en',F='all';
+function render(){
+ $('#tracks').innerHTML=TRACKS.map(x=>`<article class="track ${x.c}"><span class="dot" aria-hidden="true"></span><h3>${esc(x.h[L])}</h3><p>${esc(x.p[L])}</p><ul>${x.i[L].map(i=>`<li>${esc(i)}</li>`).join('')}</ul></article>`).join('');
+ $('#tl').innerHTML=TL.map(x=>`<li class="${x.now?'now':''}"><time>${esc(x.d[L])}</time><div><h3>${esc(x.r[L])}</h3><p class="org">${esc(x.o)}</p>${x.t[L]?`<p>${esc(x.t[L])}</p>`:''}</div></li>`).join('');
+ const list=P.filter(p=>F==='all'||p.k===F);
+ $('#projects').innerHTML=list.map(x=>`<article class="proj"><span class="tag ${x.k}">${x.k==='ai'?esc(T[L].f_ai):esc(T[L].f_data)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d[L])}</p><div class="chips">${x.s.map(c=>`<span>${esc(c)}</span>`).join('')}</div><a href="${esc(x.u)}">${esc(T[L].gh)} →</a></article>`).join('');
+ $('#countMsg').textContent=T[L].shown(list.length);
+ $('#skills').innerHTML=S.map(g=>`<div><h3>${esc(g.h[L])}</h3><ul>${g.i.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+}
+function setLang(l){
+ L=l;root.lang=l;
+ $$('[data-i18n]').forEach(e=>{const v=T[l][e.dataset.i18n];if(typeof v==='string')e.textContent=v});
+ $$('[data-i18n-html]').forEach(e=>{const v=T[l][e.dataset.i18nHtml];if(typeof v==='string')e.innerHTML=v});
+ $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+ setThemeLabel();render();store.set('lang',l);
+ if(speaking){stopSpeech()}
+}
+/* theme */
+function setThemeLabel(){const dark=root.dataset.theme==='dark';$('#themeBtn').setAttribute('aria-pressed',String(dark));$('#themeBtn .lbl').textContent=dark?T[L].t_day:T[L].t_night;$('#themeBtn').setAttribute('aria-label',dark?T[L].t_day:T[L].t_night)}
+function setTheme(t){root.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0C1716':'#F7F4EE';setThemeLabel();store.set('theme',t)}
+$$('button[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+$('#themeBtn').addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+/* a11y panel */
+const panel=$('#a11y');
+$('#a11yBtn').addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;$('#a11yBtn').setAttribute('aria-expanded',String(open));if(open)panel.querySelector('button,input').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;$('#a11yBtn').setAttribute('aria-expanded','false');$('#a11yBtn').focus()}});
+function setSize(n){root.dataset.size=n;$$('[data-size]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.size===String(n)))});store.set('size',n)}
+$$('button[data-size]').forEach(b=>b.addEventListener('click',()=>setSize(b.dataset.size)));
+const opts=[['optContrast','contrast','high','off'],['optReadable','readable','on','off'],['optLinks','links','on','off'],['optMotion','motion','off','on']];
+opts.forEach(([id,key,on,off])=>{const el=$('#'+id);el.addEventListener('change',()=>{root.dataset[key]=el.checked?on:off;store.set(key,root.dataset[key])})});
+function applyStored(){opts.forEach(([id,key,on,off])=>{const v=store.get(key);if(v){root.dataset[key]=v;$('#'+id).checked=(v===on)}})}
+$('#resetBtn').addEventListener('click',()=>{opts.forEach(([id,key,on,off])=>{root.dataset[key]=off;$('#'+id).checked=false;store.set(key,off)});setSize(0)});
+/* filters */
+$$('#filters button').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
+/* read aloud */
+const synth=window.speechSynthesis;let speaking=false,paused=false,queue=[],qi=0,sections=[],si=0,audio=null;
+const rate=()=>parseFloat($('#pRate').value);
+function stopAudio(){if(audio){const a=audio;audio=null;a.onended=a.onerror=null;a.pause();a.removeAttribute('src');a.load()}}
+const player=$('#player'),pstatus=$('#pstatus');
+function textOf(sec){const c=sec.cloneNode(true);c.querySelectorAll('button,svg,.say,.sr,.cta,[aria-hidden=true]').forEach(n=>n.remove());return c.innerText.replace(/\s+\n/g,'\n').replace(/[·→]/g,', ')}
+function voice(){const vs=synth.getVoices();const want=L==='de'?'de':'en';return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(want))||null}
+function chunk(t){return t.split(/(?<=[.!?:])\s+|\n+/).map(s=>s.trim()).filter(Boolean)}
+function title(sec){const h=sec.querySelector('h1,h2');return h?h.innerText.replace(/\n/g,' · '):''}
+function speakSection(i){
+ $$('.reading').forEach(n=>n.classList.remove('reading'));
+ if(i>=sections.length){finish();return}
+ si=i;const sec=sections[i];sec.classList.add('reading');
+ if(root.dataset.motion!=='off')sec.scrollIntoView({behavior:'smooth',block:'start'});
+ pstatus.textContent=T[L].reading+title(sec);stopAudio();if(synth)synth.cancel();
+ const a=new Audio(`audio/${L}/${sec.id}.mp3`);a.playbackRate=rate();audio=a;let failed=false;
+ const fallback=()=>{if(failed||audio!==a)return;failed=true;stopAudio();if(synth){queue=chunk(textOf(sec));qi=0;next()}else speakSection(si+1)};
+ a.onended=()=>{if(speaking&&!paused&&audio===a)speakSection(si+1)};a.onerror=fallback;
+ a.play().catch(fallback);
+}
+function next(){
+ if(!speaking)return;
+ if(qi>=queue.length){speakSection(si+1);return}
+ const u=new SpeechSynthesisUtterance(queue[qi++]);u.lang=L==='de'?'de-DE':'en-GB';const v=voice();if(v)u.voice=v;u.rate=rate();
+ u.onend=()=>{if(speaking&&!paused)next()};u.onerror=()=>{if(speaking&&!paused)next()};synth.speak(u);
+}
+function start(list){if(synth)synth.cancel();stopAudio();sections=list;speaking=true;paused=false;player.hidden=false;$('#listenBtn').setAttribute('aria-pressed','true');setPlayIcon();speakSection(0)}
+function finish(){speaking=false;stopAudio();if(synth)synth.cancel();pstatus.textContent=T[L].done;$$('.reading').forEach(n=>n.classList.remove('reading'));$('#listenBtn').setAttribute('aria-pressed','false');setPlayIcon()}
+function stopSpeech(){speaking=false;paused=false;stopAudio();if(synth)synth.cancel();player.hidden=true;$$('.reading').forEach(n=>n.classList.remove('reading'));$('#listenBtn').setAttribute('aria-pressed','false');$('#listenBtn').focus()}
+function setPlayIcon(){const b=$('#pPlay');const showPause=speaking&&!paused;b.textContent=showPause?'⏸':'▶';b.setAttribute('aria-label',showPause?T[L].pause:T[L].play)}
+function alertNo(){player.hidden=false;pstatus.textContent=T[L].nospeech}
+$('#listenBtn').addEventListener('click',()=>{if(speaking)stopSpeech();else start($$('[data-speak]'))});
+$$('.say').forEach(b=>b.addEventListener('click',()=>start([$('#'+b.dataset.say)])));
+$('#pPlay').addEventListener('click',()=>{if(!speaking){start(sections.length?sections:$$('[data-speak]'));return}
+ if(audio){if(paused){paused=false;audio.play().catch(()=>{});pstatus.textContent=T[L].reading+title(sections[si])}else{paused=true;audio.pause();pstatus.textContent=T[L].paused}setPlayIcon();return}
+ if(!synth)return;if(paused){paused=false;synth.cancel();qi=Math.max(0,qi-1);next()}else{paused=true;synth.cancel();pstatus.textContent=T[L].paused}setPlayIcon()});
+$('#pNext').addEventListener('click',()=>{if(speaking){if(synth)synth.cancel();paused=false;setPlayIcon();speakSection(si+1)}});
+$('#pPrev').addEventListener('click',()=>{if(speaking){if(synth)synth.cancel();paused=false;setPlayIcon();speakSection(Math.max(0,si-1))}});
+$('#pStop').addEventListener('click',stopSpeech);
+$('#pRate').addEventListener('change',()=>{if(audio){audio.playbackRate=rate();return}if(speaking&&!paused&&synth){synth.cancel();qi=Math.max(0,qi-1);next()}});
+if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=()=>{};
+/* start */
+applyStored();
+const st=store.get('theme');setTheme(st||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+setSize(store.get('size')||0);
+if(!store.get('contrast')&&window.matchMedia&&matchMedia('(prefers-contrast: more)').matches){root.dataset.contrast='high';$('#optContrast').checked=true}
+let sl=store.get('lang');setLang(sl==='de'||sl==='en'?sl:((navigator.language||'').toLowerCase().startsWith('de')?'de':'en'));
+
+}
+</script>
 </body>
 </html>
